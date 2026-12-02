@@ -123,7 +123,7 @@ HexCard was built with Kiro using spec-driven development, steering files, agent
 
 ### Specifications
 
-Seven numbered specs in `.kiro/specs/`: `01-core-stack-engine`, `02-hextalk-ast-vm`, `03-1bit-canvas-dither`, `04-ui-audio-showcase`, `05-authoring-loop`, `06-hypercard-classics`, `07-kiro-power`. One bugfix spec: `partrenderer-test-timeouts`. Each spec has `requirements.md`, `design.md` and `tasks.md`. Specs 01–04 were written before implementation began, partly outside Kiro; see "Work outside Kiro" in KIRO_USAGE.md. Specs 05, 06 and 07 were generated with Kiro's spec workflow, and the bugfix spec with its bugfix workflow. Later spec changes were applied by Kiro from user-approved prompts.
+Seven numbered specs in `.kiro/specs/`: `01-core-stack-engine`, `02-hextalk-ast-vm`, `03-1bit-canvas-dither`, `04-ui-audio-showcase`, `05-authoring-loop`, `06-hypercard-classics`, `07-kiro-power`. One bugfix spec: `partrenderer-test-timeouts`. Each numbered spec has `requirements.md`, `design.md` and `tasks.md`; the bugfix spec has `bugfix.md`, `design.md` and `tasks.md`. Specs 01–04 were written before implementation began, partly outside Kiro; see "Work outside Kiro" in KIRO_USAGE.md. Specs 05, 06 and 07 were generated with Kiro's spec workflow, and the bugfix spec with its bugfix workflow. Later spec changes were applied by Kiro from user-approved prompts.
 
 ### Steering Files
 

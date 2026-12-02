@@ -185,7 +185,7 @@ Every task ends with `npx tsc -b` and `npx vitest --run`, and the report quotes 
 
 - [x] 8. Import the power from GitHub after the developer's push
   - Start only after the developer has committed and pushed the work of tasks 1 to 7 and says so; the agent never commits or pushes (workflow rule 4)
-  - Developer step: the agent asks the developer to uninstall the `hexcard` power imported from the folder in task 7, then to click Add Custom Power > Import power from GitHub in the Powers panel and enter `https://github.com/hadbilen/hexcard-resurrection/tree/main/powers/hexcard`, and to report the name Kiro installs the power under and the name of its MCP server; then to send, in a new chat, the agent's message that calls `compile_hextalk` once with a short valid script, and to report its `ok` value
+  - Developer step: the agent asks the developer to uninstall the `hexcard` power imported from the folder in task 7, then to click Add Custom Power > Import power from GitHub in the Powers panel and enter `https://github.com/tozhax/hexcard-resurrection/tree/main/powers/hexcard`, and to report the name Kiro installs the power under and the name of its MCP server; then to send, in a new chat, the agent's message that calls `compile_hextalk` once with a short valid script, and to report its `ok` value
   - If Kiro does not accept the folder URL or installs the power under another name than `hexcard`, the agent stops and reports the difference (Requirements 1.8, 15.6) and changes no document
   - Verification: `npm run build:power`, `npx tsc -b`, `npx vitest --run`
   - Usage log (Requirement 17.9): the Session log entry gives the URL, the installed name, the tool and its `ok` value

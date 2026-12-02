@@ -223,7 +223,8 @@ body {
    covers x 3..10; the title starts at x 13, so the ink of "Tools" in Pixel Operator 8 (regular,
    33 px advance, ink x 14..44) leaves 3 px on both sides. The bold face (ink 36 px) cannot fit
    beside the close box. Left-aligned with a k-multiple padding, the glyphs stay on the k grid,
-   which text-align: center (8.5 px offset) would not. */
+   which text-align: center (8.5 px offset) would not. The title sets its own font and line-height
+   so the line box is 12 px and the text baseline does not clip the bottom row of the glyphs. */
 .s7-palette-title {
   position: relative;
   height: calc(12 * var(--px));
@@ -231,6 +232,9 @@ body {
   border-bottom: calc(1 * var(--px)) solid var(--dark-bit);
   background: var(--dark-bit);
   color: var(--light-bit);
+  font-family: "HexCard PixelOperator8", monospace;
+  font-size: calc(8 * var(--px));
+  line-height: calc(12 * var(--px));
   text-align: left;
   white-space: nowrap;
   overflow: hidden;
