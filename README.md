@@ -4,6 +4,10 @@ A web-based resurrection of Apple's 1987 HyperCard, bringing immediate-mode auth
 
 **Try it live:** https://tozhax.github.io/hexcard-resurrection/
 
+**Demo video (2:48):** https://youtu.be/1cgKN1ajUoY
+
+[![HexCard demo video](https://img.youtube.com/vi/1cgKN1ajUoY/maxresdefault.jpg)](https://youtu.be/1cgKN1ajUoY)
+
 ## What it is
 
 HexCard resurrects Apple's 1987 HyperCard as a modern web application styled after Macintosh System 7. Build interactive micro-apps, retro adventure games, sound synthesizers and data dashboards using a stack of cards without compilation steps.
@@ -15,6 +19,14 @@ UI and lifecycle events (`mouseUp`, `mouseDown`, `openCard`, `closeCard`, `idle`
 Selecting the Browse (Hand) tool makes the stack immediately live and interactive. Selecting button, field or paint tools switches immediately to live authoring mode. Toggling Edit Background (Cmd/Ctrl+B) routes all paint and part edits directly to the active HexBackground.
 
 Scripts are written in **HexTalk** or described in natural language. The AI layer produces only a `HexScriptAST`, which must pass schema validation; HexTalk shown to the user is printed from it. Scripts run only inside the gas-limited VM. The guarantee is safety, not correctness: generated scripts are always previewed before they are applied.
+
+## Who it's for
+
+- **People who want to make a small interactive thing without becoming programmers.** A lesson, a quiz, a story, a tiny tool or a game: draw it, place buttons and fields, and describe what they do in plain English or in HexTalk. Nothing to install, no account, no server.
+
+- **Anyone who needs to hand it on.** A stack travels as a link that carries the whole stack (up to a size limit), as a `.hexstack` file, or as one HTML file that plays offline, so a class or a friend can open it without signing up anywhere.
+
+- **AI agents and the people who use them.** Every script runs in a gas-limited sandbox VM and every stack passes a validator before it loads. The HexCard Kiro power lets an agent build, check and preview a stack with the app's own engines, so the result is something a person can open and change.
 
 ## Try it
 
@@ -28,6 +40,20 @@ On first launch the studio opens **The Haunted Stack of 1987**. File > Open Show
 4. **Pumpkin Lane After Dark**: a stack built in a Kiro chat with the HexCard Kiro power, its skills and its five tools.
 
 Select the Browse (Hand) tool to interact with a stack. Select button, field or paint tools to author it.
+
+### Try it in 3 minutes
+
+Use desktop Chrome.
+
+1. The Haunted Stack of 1987 opens first. Click its buttons to explore.
+
+2. File > Open Showcase Stack... > HexSynth Sequencer. Click the piano keys, then click Sequencer and press Play: every sound is synthesized live.
+
+3. File > New Stack, then Objects > New Button. Double-click the button to open its Inspector, choose the HexAI Spellcaster tab, type `Shake button on click with boing sound` and press Return. Read the HexTalk it wrote, click Apply, pick the Browse tool (the hand) and click your button. Also try `Beep three times` or `Go to a random card`; the tab lists all 24 Grimoire spells, and when it does not understand a sentence it names the words it missed and suggests the closest spells.
+
+4. Go > Message Box, type `3 * 4` and press Return.
+
+5. File > Export Standalone HTML, switch your network off and open the downloaded file.
 
 ## Features
 

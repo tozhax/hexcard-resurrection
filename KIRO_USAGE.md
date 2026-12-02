@@ -461,3 +461,7 @@ Dates are commit dates (UTC+3). Times are from `tasks.meta.json` and are given o
     - `.kiro/specs/07-kiro-power/tasks.md` line 188: updated repository URL from `https://github.com/hadbilen/hexcard-resurrection/tree/main/powers/hexcard` to `https://github.com/tozhax/hexcard-resurrection/tree/main/powers/hexcard` (the end-of-spec fixes missed this line).
   - Verification: `npx tsc -b` exit 0; `npx vitest --run` 83 files passed, 2185 tests passed, 2 skipped (2187 tests).
   - Outcome: commit-pending. Evidence: `src/ui/system7.css`, `KIRO_USAGE.md`, `README.md`, `.kiro/specs/07-kiro-power/tasks.md`.
+- **[chat]** README.md update: demo video YouTube link, new "Who it's for" section, three-minute getting-started path with verified menu and tab names. Model Claude Haiku 4.5. (2026-12-02)
+  - Changes: added demo video YouTube link and thumbnail below "Try it live", added "Who it's for" section between "What it is" and "Try it", added "Try it in 3 minutes" subsection at the end of "Try it", with verified names from `menuCommands.ts`, `ObjectInspector.tsx` and `presets/index.ts`.
+  - Verification: documentation only, no test run.
+  - Outcome: commit-pending.
