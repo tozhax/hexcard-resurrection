@@ -81,7 +81,7 @@ describe("plugin.json (Requirements 1.2 to 1.5)", () => {
     );
     expect(plugin.$schema).toBe("https://agent-plugins.org/schemas/1.0.0/plugin.schema.json");
     expect(plugin.name).toBe("hexcard");
-    expect(plugin.repository).toBe("https://github.com/hadbilen/hexcard-resurrection");
+    expect(plugin.repository).toBe("https://github.com/tozhax/hexcard-resurrection");
     expect(plugin.license).toBe("MIT");
   });
 

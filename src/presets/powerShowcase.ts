@@ -1,7 +1,6 @@
 /**
- * The fourth showcase stack (spec 07): "Built in a Kiro chat with the HexCard power."
- * Its data is powerShowcase.json, kept and changed by the Kiro chat using the HexCard power
- * during the spec 07 chat session.
+ * The fourth showcase stack (spec 07), built in a Kiro chat with the HexCard Kiro power.
+ * Its data is powerShowcase.json.
  */
 import STACK_TEXT from "./powerShowcase.json?raw";
 import { validateStack } from "../core/stackValidator.ts";

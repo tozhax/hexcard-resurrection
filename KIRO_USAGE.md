@@ -427,3 +427,13 @@ Dates are commit dates (UTC+3). Times are from `tasks.meta.json` and are given o
   - Tool: in a new chat, model Claude Haiku 4.5, mode Default, approval Supervised, the developer asked the chat to call `compile_hextalk` once with `{"source": "on mouseUp\n  go to next card\nend mouseUp"}`. Kiro loaded the tool with Tool Load, showing the call as `@hexcard/hexcard/compile_hextalk`; the developer chose Allow. Result: `isError` false, `ok` true, canonical `"on mouseUp\n  go to next card\nend mouseUp\n"`, `handlers` `["mouseUp"]`, `notes` `[]`. The chat called no other tool.
   - Verification: `npm run build:power` (server file unchanged); `git status --short powers/` (no output); `npx tsc -b` exit 0; `npx vitest --run` 83 files passed, 2185 tests passed, 2 skipped (2187 tests).
   - Outcome: commit-pending. Evidence: `.kiro/specs/07-kiro-power/tasks.md`.
+- **[chat]** Spec 07 end-of-spec fixes, approved by the developer. (2026-12-02)
+  - Changes:
+    - Renamed GitHub account from `hadbilen` to `tozhax`: updated `plugin.json`, `design.md`, `requirements.md` (2 occurrences), `package.test.ts`, and `tools.property.test.ts` header comment. Reason: the account holder chose a new name; GitHub redirects old URLs but not the Pages site.
+    - Fixed `tools.property.test.ts` header comment: changed lines 2-3 from "One section per property, each with its own generators; later tasks add Properties 3 to 6 below" + "the marker at the end of the file. Each property is one fast-check test run at least 100 times." to "One section per property, Properties 1 to 6, each with its own generators. Each property is" + "one fast-check test run at least 100 times." (accurate for completed Properties 1-6).
+    - Updated `structure.md` lines 71, 72, 75: added spec 03 to the tags of `bitmapCanvas.ts`, `partRenderer.ts`, and `atkinsonDither.ts`.
+    - Updated `structure.md` line 144: added `build:power`, `check:power-chrome`, `render:card-pngs` to the package.json Scripts comment.
+    - Updated `requirements.md` lines 471 and 537: changed "headless Chrome 157 check" to "headless Chrome 157 or later check" (Chrome has updated).
+    - Updated `powerShowcase.ts` header comment: changed from three lines (" * The fourth showcase stack (spec 07): "Built in a Kiro chat with the HexCard power." … during the spec 07 chat session.") to two lines (" * The fourth showcase stack (spec 07), built in a Kiro chat with the HexCard Kiro power." + " * Its data is powerShowcase.json.").
+  - Verification: `npm run build:power` (server file changed only in embedded `plugin.json`); `npx tsc -b` exit 0; `npx vitest --run` 83 files passed, 2185 tests passed, 2 skipped (2187 tests).
+  - Outcome: commit-pending.

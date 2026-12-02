@@ -1,6 +1,6 @@
 // Spec 07 property tests (design §Correctness Properties, §Testing Strategy; Requirement 17.2).
-// One section per property, each with its own generators; later tasks add Properties 3 to 6 below
-// the marker at the end of the file. Each property is one fast-check test run at least 100 times.
+// One section per property, Properties 1 to 6, each with its own generators. Each property is
+// one fast-check test run at least 100 times.
 import fc from "fast-check";
 import { describe, expect, it } from "vitest";
 import { astArb } from "../../core/__tests__/hexAstArbitraries.ts";

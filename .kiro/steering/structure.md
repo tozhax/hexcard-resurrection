@@ -68,11 +68,11 @@ hexcard/
 │   ├── engine/                # Pure TypeScript, no React                  [spec 03 + 04 + 06]
 │   │   ├── graphics/                                                                                       [03]
 │   │   │   ├── rleCodec.ts       # 2-bit packing + PackBits bitmap codec (design spec §5.4)
-│   │   │   ├── bitmapCanvas.ts   # Frame compositor (design spec §5.6)                       [06]
-│   │   │   ├── partRenderer.ts   # Rasterizes buttons/fields into the frame; geometric hit testing; icons, found box [06, 07]
+│   │   │   ├── bitmapCanvas.ts   # Frame compositor (design spec §5.6)                       [03, 06]
+│   │   │   ├── partRenderer.ts   # Rasterizes buttons/fields into the frame; geometric hit testing; icons, found box [03, 06, 07]
 │   │   │   ├── textRaster.ts     # renderCrisp1BitText + font mapping (design spec §5.5)
 │   │   │   ├── paintTools.ts     # Pencil, brush, eraser, line, rect, spray, bucket, select, lasso        [03, 07]
-│   │   │   ├── atkinsonDither.ts # Bill Atkinson 6/8 error-diffusion dithering; size limits on decode      [06]
+│   │   │   ├── atkinsonDither.ts # Bill Atkinson 6/8 error-diffusion dithering; size limits on decode      [03, 06]
 │   │   │   ├── imageImport.ts    # Import Image: header checks, limits, dithered paste as one history command [06]
 │   │   │   ├── fatBits.ts        # FatBits zoom view: cell drawing, inset, pointer mapping, panning          [06]
 │   │   │   ├── patterns.ts       # 38 classic 8x8 bitmasks and 4-way flood fill
@@ -141,7 +141,7 @@ hexcard/
 │   ├── main.tsx               # Studio entry: mounts ui/App.tsx into index.html's #root                   [04, 05, 06]
 │   └── vite-env.d.ts          # Ambient declaration of the virtual:hexcard-player module                  [04]
 ├── index.html                 # Studio HTML entry (Vite)
-├── package.json               # Scripts: dev, build (build:player first), build:player, typecheck, test (vitest --run)
+├── package.json               # Scripts: dev, build (build:player first), build:player, typecheck, test (vitest --run), build:power, check:power-chrome, render:card-pngs
 ├── tsconfig.json              # Project references: tsconfig.app.json (src, strict) + tsconfig.node.json (vite config, scripts/)
 ├── vite.config.ts             # Studio build (base from BASE_PATH, default "/") + Vitest config (Node environment)
 │                              # + virtual:hexcard-player plugin (dist-player/player.js text, or null if not built)
