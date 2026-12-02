@@ -83,9 +83,8 @@ hexcard/
 │   │       ├── synth.ts          # WebAudio Karplus-Strong & 8-bit sound engine + note parser             [04]
 │   │       └── __tests__/
 │   ├── ai/                                                                                                 [04]
-│   │   ├── spellcaster.ts     # NL -> HexScriptAST (Tier 1 local, Tier 2 proxy, Tier 3 BYOK)
+│   │   ├── spellcaster.ts     # NL -> HexScriptAST (Tier 1 local; Tier 2 proxy and Tier 3 BYOK are spec 04 task 5.2, not implemented)
 │   │   ├── grimoire.ts        # 24 curated prompt -> AST presets
-│   │   ├── stackGenerator.ts  # Multi-card stack generator from prompts
 │   │   └── __tests__/
 │   ├── storage/                                                                                            [04]
 │   │   ├── indexedDb.ts       # Local auto-save

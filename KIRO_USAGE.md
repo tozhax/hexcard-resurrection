@@ -449,3 +449,6 @@ Dates are commit dates (UTC+3). Times are from `tasks.meta.json` and are given o
 
 - **[chat]** Review of this file, approved by the developer: the "Work outside Kiro" section, the notes on how tasks ran and which models were used, the [skills] tag and the tags of spec 07 tasks 3.3, 4.3 and 5.2, and one correction in the end-of-spec fixes entry. Model Claude Haiku 4.5. (2026-12-02)
   - Outcome: commit-pending. Evidence: `KIRO_USAGE.md`.
+- **[chat]** README.md written for the submission, approved by the developer. Model Claude Sonnet 4.5. (2026-12-02)
+  - Fixes after the developer's review: the Spellcaster tiers, the five tool descriptions, how the specs were written, the hook description, the task runner and property-test notes, the Chrome check line and the src/ai line; in structure.md, the Spellcaster tier comment and the line of stackGenerator.ts, a file that does not exist.
+  - Outcome: commit-pending. Evidence: `README.md`, `.kiro/steering/structure.md`.
