@@ -7,6 +7,7 @@ import type { HexStack } from "../core/schema.ts";
 import { HAUNTED_MANSION_NAME, createHauntedMansionStack } from "./hauntedMansion.ts";
 import { RETRO_SYNTH_NAME, createRetroSynthStack } from "./retroSynthDeck.ts";
 import { WEATHER_ORACLE_NAME, createWeatherOracleStack } from "./apiWeatherOracle.ts";
+import { POWER_SHOWCASE_NAME, createPowerShowcaseStack } from "./powerShowcase.ts";
 
 export interface ShowcaseStack {
   id: string;
@@ -33,6 +34,12 @@ export const SHOWCASE_STACKS: readonly ShowcaseStack[] = [
     name: WEATHER_ORACLE_NAME,
     description: "Live weather through fetch, with an offline almanac.",
     create: createWeatherOracleStack,
+  },
+  {
+    id: "powerShowcase",
+    name: POWER_SHOWCASE_NAME,
+    description: "Built in a Kiro chat with the HexCard power.",
+    create: createPowerShowcaseStack,
   },
 ];
 

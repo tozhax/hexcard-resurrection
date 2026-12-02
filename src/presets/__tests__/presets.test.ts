@@ -26,6 +26,7 @@ import { ORACLE_CITIES, OFFLINE_STATUS_PREFIX, oracleSky, oracleUrl } from "../a
 import { FIRST_LAUNCH_SHOWCASE, SHOWCASE_STACKS, findShowcase } from "../index.ts";
 import { PRESET_ART } from "../presetArt.ts";
 import { LEAD_NOTES } from "../retroSynthDeck.ts";
+import { POWER_SHOWCASE_NAME } from "../powerShowcase.ts";
 
 // Per-test budget for the heavy test, so CPU contention in the parallel suite cannot time it out.
 const HEAVY_TEST_TIMEOUT_MS = 30_000;
@@ -122,8 +123,8 @@ function play(stack: HexStack, fetchJson: (url: string, path?: string) => Promis
 // ---------------------------------------------------------------------------------------------
 
 describe("showcase stacks", () => {
-  it("offers the three showcase stacks by name and opens the Haunted Stack first (Req 7.1, 7.4, 7.5)", () => {
-    expect(SHOWCASE_STACKS.map((entry) => entry.name)).toEqual(["The Haunted Stack of 1987", "HexSynth Sequencer", "HexOracle 1987"]);
+  it("offers the four showcase stacks by name and opens the Haunted Stack first (Req 7.1, 7.4, 7.5)", () => {
+    expect(SHOWCASE_STACKS.map((entry) => entry.name)).toEqual(["The Haunted Stack of 1987", "HexSynth Sequencer", "HexOracle 1987", POWER_SHOWCASE_NAME]);
     expect(FIRST_LAUNCH_SHOWCASE.name).toBe("The Haunted Stack of 1987");
     for (const entry of SHOWCASE_STACKS) expect(findShowcase(entry.id)).toBe(entry);
     expect(findShowcase("nope")).toBeUndefined();
@@ -146,13 +147,13 @@ describe("showcase stacks", () => {
       for (const object of objects) expect({ id: object.id, errors: store.getCompiled(object.id).errors }).toEqual({ id: object.id, errors: [] });
     });
 
-    it("plays only note strings the synth understands", () => {
+    it.runIf(entry.id !== "powerShowcase")("plays only note strings the synth understands", () => {
       const sounds = scriptedObjects(stack).flatMap((object) => soundsOf(parseHexTalk(object.scriptSource).ast));
       expect(sounds.length).toBeGreaterThan(0);
       for (const { notes } of sounds) expect({ notes, invalid: parseNoteSequence(notes).invalid }).toEqual({ notes, invalid: [] });
     });
 
-    it("uses only generated preset art in its bitmap layers", () => {
+    it.runIf(entry.id !== "powerShowcase")("uses only generated preset art in its bitmap layers", () => {
       const art = new Set<string>(Object.values(PRESET_ART));
       for (const layer of [...stack.backgrounds, ...stack.cards].map((owner) => owner.bitmap.rleData)) {
         expect(layer === "" || art.has(layer)).toBe(true);

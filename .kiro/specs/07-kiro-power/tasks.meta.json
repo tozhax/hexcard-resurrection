@@ -180,6 +180,41 @@
         "chatSessionId": "sess_a2b37adb-941c-4051-b898-2b3973388aba",
         "timestamp": 1794399741771
       }
+    ],
+    "7. Use the power in Kiro: live import, Kiro check and the fourth showcase stack": [
+      {
+        "executionId": "1a8ca0fb-0d66-4859-9ba8-8d1a6158b705",
+        "chatSessionId": "sess_ca6577c5-09d5-4cf4-929c-20a71cad3c7b",
+        "timestamp": 1794402570244
+      }
+    ],
+    "3. Build the power package and the server core with validate_stack, compile_hextalk and conjure_script": [
+      {
+        "executionId": "1a8ca0fb-0d66-4859-9ba8-8d1a6158b705",
+        "chatSessionId": "sess_ca6577c5-09d5-4cf4-929c-20a71cad3c7b",
+        "timestamp": 1794402699546
+      }
+    ],
+    "4. Implement render_card with the Node text backend, and check it in headless Chrome": [
+      {
+        "executionId": "1a8ca0fb-0d66-4859-9ba8-8d1a6158b705",
+        "chatSessionId": "sess_ca6577c5-09d5-4cf4-929c-20a71cad3c7b",
+        "timestamp": 1794402700340
+      }
+    ],
+    "5. Implement draw_layer": [
+      {
+        "executionId": "1a8ca0fb-0d66-4859-9ba8-8d1a6158b705",
+        "chatSessionId": "sess_ca6577c5-09d5-4cf4-929c-20a71cad3c7b",
+        "timestamp": 1794402701268
+      }
+    ],
+    "6. Write the two skills": [
+      {
+        "executionId": "1a8ca0fb-0d66-4859-9ba8-8d1a6158b705",
+        "chatSessionId": "sess_ca6577c5-09d5-4cf4-929c-20a71cad3c7b",
+        "timestamp": 1794402701753
+      }
     ]
   }
 }

@@ -3,7 +3,7 @@
 ## Overview
 **HexCard Kiro Power: validate, compile, conjure, draw and preview HexCard stacks from a Kiro chat.**
 
-This design implements `requirements.md` of this spec. It adds the power folder `powers/hexcard/` (manifest, MCP configuration, one committed server file, licence files and two skills), the server's TypeScript sources in `src/power/`, two build-time scripts, and a fourth showcase stack that a Kiro chat builds with the power. It adds no persisted field and changes neither schema 2.0.0 nor the HexTalk grammar.
+This design implements `requirements.md` of this spec. It adds the power folder `powers/hexcard/` (manifest, MCP configuration, one committed server file, licence files and two skills), the server's TypeScript sources in `src/power/`, three committed scripts in `scripts/`, and a fourth showcase stack that a Kiro chat builds with the power. It adds no persisted field and changes neither schema 2.0.0 nor the HexTalk grammar.
 
 Canonical contracts used without restating them: schema `hexcard_design_spec.md` §2.1, grammar §4.1, AST and parser contract §4.2, VM semantics §4.3, Spellcaster pipeline §4.4, patterns §5.3, codec §5.4, text pipeline §5.5, composition §5.6. Spec 01 design §3 and §6, spec 03 design §2–§6, spec 04 design §4–§7 and spec 06 design (icons, `partRenderer.ts`) stay valid; this design only extends them.
 
@@ -14,8 +14,9 @@ Canonical contracts used without restating them: schema `hexcard_design_spec.md`
 - The server's sources live in a new folder `src/power/`. It holds the protocol handler, the five tools, a 1-bit PNG encoder, a TrueType reader with a pixel-centre rasterizer, and the Node text backend.
 - The gate's error list comes from two new listing functions in `stackValidator.ts` and `stackLoader.ts`; `validateStack` and `checkStack` become "first entry of the list", so the first error is the same by construction.
 - The Rect tool's pixels move into an exported `plotRectShape` in `paintTools.ts`, which both the paint controller and `draw_layer` call.
-- The new showcase stack is `src/presets/powerShowcase.json` (the JSON text the chat validated) loaded by `src/presets/powerShowcase.ts`, and appears in File > Open Showcase Stack as the fourth entry. This design does not set its name; the chat chooses it under Requirement 16.7.
+- The new showcase stack is `src/presets/powerShowcase.json` (the JSON file the chat kept and changed with its file tools; its last `validate_stack` call got the PNG helper's `.hexstack` text of that file) loaded by `src/presets/powerShowcase.ts`, and appears in File > Open Showcase Stack as the fourth entry. This design does not set its name; the chat chooses it under Requirement 16.7.
 - The headless Chrome check is a committed script, `scripts/checkPowerChrome.ts` (`npm run check:power-chrome`), run by hand and never by `npx vitest --run`.
+- The PNG helper is a committed script, `scripts/renderCardPngs.ts` (`npm run render:card-pngs`), that writes the committed server's `render_card` images as PNG files, together with each result's JSON text, outside the repository, so that a chat whose tool results show it no image can read each card's image and summary with its file-reading tool (§"PNG helper").
 
 **Proposed delivery order** (the tasks phase confirms the priority with the user):
 1. document changes (Requirement 15; Requirement 15.4 makes this the first task);
@@ -94,7 +95,8 @@ powers/hexcard/                       # the power (Agent Plugins 1.0.0)
             └── grammar.md            # design spec §4.1 verbatim
 scripts/
 ├── buildPowerServer.ts               # bundles src/power/main.ts, writes the server file and licence files
-└── checkPowerChrome.ts               # headless Chrome check of Requirements 10.3 and 17.6
+├── checkPowerChrome.ts               # headless Chrome check of Requirements 10.3 and 17.6
+└── renderCardPngs.ts                 # PNG helper of Requirement 16.12: card PNGs outside the repository
 src/power/
 ├── main.ts                           # server entry
 ├── zodJitless.ts                     # first import of main.ts: z.config({ jitless: true })
@@ -117,7 +119,7 @@ src/power/
 └── fontBytes.ts                      # the bundled font files as bytes (import.meta.glob ?inline)
 src/presets/
 ├── powerShowcase.ts                  # the fourth showcase stack's loader
-└── powerShowcase.json                # its JSON text, as the chat validated it
+└── powerShowcase.json                # its JSON file, as the chat kept it
 ~~~
 
 ## Components and Interfaces
@@ -607,7 +609,7 @@ Tests changed:
 
 No test of `stackValidator.ts`, `stackLoader.ts`, `paintTools.ts` or `partRenderer.ts` is edited (Requirement 14.2); their new behaviour is tested in new test files.
 
-Other files changed: `package.json` gains the scripts `build:power` and `check:power-chrome` (root files carry no spec number in `structure.md`, so its line gets no bracket); the documents of §"Document changes"; `KIRO_USAGE.md` (Requirements 16.10, 17.9).
+Other files changed: `package.json` gains the scripts `build:power`, `check:power-chrome` and `render:card-pngs` (root files carry no spec number in `structure.md`, so its line gets no bracket); the documents of §"Document changes"; `KIRO_USAGE.md` (Requirements 16.10, 17.9).
 
 #### `stackValidator.ts`: listing every validation error
 ~~~typescript
@@ -681,7 +683,7 @@ export function clearIconCache(): void;
 The cache is keyed by the icon data string, so its hits never change a frame; clearing it keeps the server from holding anything derived from a call's arguments.
 
 #### `src/presets/index.ts` and the new showcase stack (Requirements 15.3, 16.8)
-- `src/presets/powerShowcase.json` is the stack JSON text the chat saved with its file tools after the last `validate_stack` that returned `ok` true for that same text.
+- `src/presets/powerShowcase.json` is the stack file the chat kept and changed with its file tools; its last `validate_stack` call, with `ok` true, got the PNG helper's `stack.hexstack` text of the final file, whose stack deep-equals the file's stack (Requirement 16.8).
 - `src/presets/powerShowcase.ts`:
 ~~~typescript
 import STACK_TEXT from "./powerShowcase.json?raw";
@@ -754,11 +756,51 @@ The message in this example shows the format; the skill author copies each messa
    - Every screenshot (the canvas rectangle at both scales) must hold only the theme's two colours.
 4. **Output.** A summary on standard output and in `summary.json` in a new folder `<os temp>/hexcard-power-check-<UTC timestamp>/`, with the screenshots and, for every difference, the two images and a list of differing pixels: the number of characters and cards compared per face and scale, every case that differs, and the colour counts. Nothing is written into the repository. The task report (and, for Requirement 16.9, the Session log entry) quotes the summary.
 
+### PNG helper (`scripts/renderCardPngs.ts`; Requirement 16.12)
+A committed script that writes the power's `render_card` images as PNG files, together with each result's JSON text, outside the repository, so that a chat whose tool results show it no image can read each card's image and summary with its file-reading tool. It is not part of the power: the build script bundles only `src/power/main.ts`, and no module under `src/` imports the script. A developer or a chat runs it by hand; `npx vitest --run` runs only its test, which calls `renderCardPngs` directly.
+~~~typescript
+/** The repository root, from this script's import.meta.url. */
+export const REPO_ROOT: string;
+export interface PngHelperRun {
+  /** The exit status: 0 when every file is written, otherwise 1. */
+  status: 0 | 1;
+  /** Lines for standard output: one per card, only when status is 0. */
+  stdout: string[];
+  /** Lines for standard error: the reason when status is 1. */
+  stderr: string[];
+  /** Absolute paths of the files written, in writing order. */
+  written: string[];
+}
+/** Reads the arguments, checks the output folder, runs the server and writes the files. Prints nothing and never ends the process. */
+export function renderCardPngs(argv: readonly string[], cwd: string): Promise<PngHelperRun>;
+/** `npm run render:card-pngs`: renderCardPngs(argv, INIT_CWD or process.cwd()), prints the lines and sets process.exitCode. */
+export function main(argv: readonly string[]): Promise<void>;
+~~~
+- **Command line.** `npm run render:card-pngs -- <stack file> <output folder>`, with the option `--scale 2` (or `--scale 1`, the default) before or after the two paths. `package.json` gains `"render:card-pngs"` in the same `runnerImport` form as `build:preset-art` and `build:power`:
+  `node --input-type=module -e "import { runnerImport } from 'vite'; const { module } = await runnerImport('./scripts/renderCardPngs.ts'); await module.main(process.argv.slice(1));" --`
+  npm runs the command in the repository root, so a relative path is resolved against `INIT_CWD`, the folder that `npm run` was started in, which npm sets; without `INIT_CWD`, against the working directory. A missing path, a third path, an unknown option or a `--scale` value other than `1` or `2` gives a usage line on standard error and status 1.
+- **Output folder check.** Before it reads the stack file or starts the server, the helper makes the output folder absolute and resolves the symbolic links of its longest existing prefix with `realpathSync`. The repository root is the parent folder of `scripts/`, found from the script's own `import.meta.url` as `buildPowerServer.ts` and `checkPowerChrome.ts` find it, with its links resolved the same way. When the output folder is the repository root or lies inside it, the helper writes no file, writes `render:card-pngs: the output folder must be outside the repository: <folder>` to standard error and gives status 1. The stack file may lie inside the repository; the build chat keeps `src/presets/powerShowcase.json` there.
+- **Server.** The helper starts the committed server file as the end-to-end test (`serverProcess.test.ts`) and `checkPowerChrome.ts` do: `process.execPath`, the `node` that runs the helper, with the `args` of `powers/hexcard/mcp.json`, every `${PLUGIN_ROOT}` replaced by the absolute path of `powers/hexcard`, so the server runs with the flags of Requirement 2.3. It sends `initialize` (`protocolVersion` `2025-11-25`) and `notifications/initialized`, then one tool call at a time, each after the answer to the one before. After the last call it closes the server's standard input and waits for exit status 0 before it writes any file. A server that does not start, exits early, answers with a JSON-RPC error or exits with another status gives status 1 with the server's standard error lines.
+- **Calls.** The stack file is read as UTF-8 text and passed unchanged as `stack`.
+  1. `validate_stack` with `stack` and `hexstack` true. An error result, or a result with `ok` false, ends the run with status 1. The helper writes the result's `errors` entries to standard error, one per line, followed by the `errorsNotShown` count when there is one. Script errors and notes do not stop the run; the chat reads them from its own `validate_stack` call.
+  2. `render_card` with `stack`, `card` n and `scale` k, for n from 1 to the `stack.cards` count of the `validate_stack` result. `render_card` runs the same gate (Requirement 9.1), so these calls succeed for an accepted stack; an error result still ends the run with status 1 and its `errors` on standard error.
+
+  The helper keeps every answer in memory and writes the first file only after the last call has succeeded and the server has exited, so a refused or failed run writes no file.
+- **Files.** The helper creates the output folder when it is missing (`mkdirSync` with `recursive`) and writes:
+  - `stack.hexstack`: the `hexstack` text of the `validate_stack` result, as UTF-8;
+  - `card-<n>.png`: the Base64 `data` of the image content of the n-th `render_card` result, decoded, so the file holds the bytes the server encoded;
+  - `card-<n>.json`: the text of the n-th result's text content, unchanged.
+
+  Files with these names are replaced. No other file of the folder is changed or removed, so a `card-<n>` file from an earlier run of a stack with more cards stays; the printed lines name the files of this run. When a write fails, the helper gives status 1 with the failing path, and the files written before it stay.
+- **What it prints.** On standard output, one line per card in `cards` order: `card <n>/<count> <id> <name> <PNG path>`, with the id and the name as the `card` field of the `render_card` result gives them (shortened by the server, Requirement 5.7) and written with `JSON.stringify`, and the absolute path of `card-<n>.png`. It prints no stack text and no `.hexstack` text on either stream; gate errors are the server's shortened entries (Requirement 5.7).
+- **Nothing in the repository.** The output folder check keeps every written file outside the repository, and the helper writes no other file. The test writes only into temp folders.
+- **Why its PNG is the power's image.** The helper runs the committed server file, which the staleness test keeps equal to the build of the sources (Requirement 3.5) and which task 7 compares byte for byte with the plugin root that Kiro runs (Requirement 16.1). `render_card` returns byte-identical PNG data and identical JSON text for the same arguments, within one process and across two (Requirement 9.7). The helper passes the stack text unchanged and decodes the image content without encoding it again. So `card-<n>.png` holds the bytes of the image content that the power's `render_card` returns to Kiro for the same stack text, card and scale, and `card-<n>.json` holds the same JSON text. `stack.hexstack` holds the stack that the gate accepted from the file (Requirement 6.6); a chat that passes it to the power's tools has them read it through the same gate.
+
 ### Document changes (Requirement 15, task 1)
 1. `.kiro/steering/structure.md`:
    - the `.kiro/specs/` comment lists `07-kiro-power` after `06-hypercard-classics`, and "next to 01-06" becomes "next to 01-07";
    - a new top-level entry `powers/` with `hexcard/ ... [07]` and the entries of the module layout above (`licenses/` as one entry, "licence texts of the bundled code and fonts");
-   - under `scripts/`: `buildPowerServer.ts` and `checkPowerChrome.ts`, each `[07]`;
+   - under `scripts/`: `buildPowerServer.ts` and `checkPowerChrome.ts`, each `[07]` (task 7 adds `renderCardPngs.ts`);
    - a new folder entry `src/power/ ... [07]` with one line per file of the layout above and `__tests__/`;
    - under `src/presets/`: `powerShowcase.ts` and `powerShowcase.json`, each `[07]`; the folder comment becomes `4 showcase stacks (Haunted Mansion, Synth, Weather Oracle, Kiro power stack)`;
    - brackets: `stackValidator.ts [01, 06]` → `[01, 06, 07]`; `partRenderer.ts ... [06]` → `[06, 07]`; `paintTools.ts` → `[03, 07]`; `stackLoader.ts` → `[04, 07]`; `index.ts` (presets) → `[04, 07]`.
@@ -958,6 +1000,7 @@ Unit and example tests (Vitest, Node environment, no browser, no network, no Kir
 | `src/power/__tests__/skills.test.ts` | every marked example of both skills (Requirement 17.4), with failure when a required kind is missing; the `rle-from` pairing; the canonical-form block; drift of `references/schema.md` against §2.1, `references/grammar.md` against §4.1, `references/patterns.md` against `PATTERNS`, `references/fonts.md` against `TEXT_SIZE_TABLE` and the parsed cmaps; the statements of Requirements 10.4 and 12.11. |
 | `src/power/__tests__/boundaries.test.ts` | the import graph from `src/main.tsx` and `src/player/main.ts` (regex over `import`/`export ... from` and `import(...)` in `.ts`/`.tsx` files) reaches no `src/power/` module (14.4); no `src/core/` or `src/engine/` module imports `react` (14.5). |
 | `src/power/__tests__/powerShowcase.test.ts` | Requirement 16.8, once the stack exists: the committed JSON passes the gate, every `scriptSource` compiles, every layer is canonical, `render_card` lists no uncovered character for any card. |
+| `src/power/__tests__/renderCardPngs.test.ts` | Requirement 16.12, calling `renderCardPngs` with temp folders; it spawns the server, 60 s timeout. For a stack of at least two cards, every written file equals the server's answer for the same call, made by the test to a server it spawns itself: `stack.hexstack` the `hexstack` text of `validate_stack`, and `card-<n>.png` and `card-<n>.json` the decoded image bytes and the JSON text of `render_card` for card n. An output folder inside the repository is refused with no file written. A stack the gate rejects writes no file and gives exit status 1. |
 | `src/presets/__tests__/presets.test.ts` | the edits listed in §"Changes to existing modules". |
 
 Property tests: `tools.property.test.ts` uses fast-check with at least 100 runs per property. Each test carries the comment `// Feature: 07-kiro-power, Property <n>: <title>` and implements exactly one property.
@@ -968,7 +1011,7 @@ Property tests: `tools.property.test.ts` uses fast-check with at least 100 runs 
 Browser check (Requirements 10.3, 16.9, 17.6): `npm run build`, then `npm run check:power-chrome` (§"Headless Chrome check"). It runs in the task that completes `render_card` and again in the task of Requirement 16, where `SHOWCASE_STACKS` includes the new stack. The task reports record the summary: characters and cards compared per face and scale, every differing case, colour counts.
 
 Kiro checks (Requirements 16.1, 16.2, 17.7, 17.9) are manual and recorded in the task report and in `KIRO_USAGE.md`:
-- the live import with Import power from a folder, its checks in the order of Requirement 16.1 (power name, plugin root contents with byte comparison, the server's command line from the process list, Powers panel details, MCP servers tab and "Kiro - MCP Logs", the five tools in a new chat, the image check with a hidden word);
+- the live import with Import power from a folder, its checks in the order of Requirement 16.1 (power name, plugin root contents with byte comparison, the server's command line from the process list, Powers panel details, MCP servers tab and "Kiro - MCP Logs", the five tools listed by `kiro_powers` activate in a new chat, the image check with a hidden word read from the PNG helper's file);
 - one call of each tool in a new chat (Requirement 17.7);
 - after the developer's push, Import power from GitHub with the folder URL and one tool call (Requirement 17.9).
 
@@ -990,8 +1033,8 @@ Kiro checks (Requirements 16.1, 16.2, 17.7, 17.9) are manual and recorded in the
 
 **D6. Rect tool's pixels.** Chosen: `plotRectShape(x0, y0, x1, y1, filled, plot)`, the same callback style as `bresenhamLine`, with the pattern applied by the caller through `patternState`. Both the controller and `draw_layer` call it.
 
-**D7. Showcase stack.** Chosen: `src/presets/powerShowcase.json` (the JSON text the chat validated, stored byte for byte) and `src/presets/powerShowcase.ts`, added to `SHOWCASE_STACKS` and opened with File > Open Showcase Stack.
-- Alternatives: a committed `.hexstack` file opened with File > Open Stack File (a judge would first have to find and download the file); the stack as a TypeScript literal (the chat would have to edit code, and the text would no longer be the exact text `validate_stack` checked).
+**D7. Showcase stack.** Chosen: `src/presets/powerShowcase.json` (the JSON file the chat kept and changed with its file tools, stored byte for byte; its last `validate_stack` call got the PNG helper's `.hexstack` text of that file) and `src/presets/powerShowcase.ts`, added to `SHOWCASE_STACKS` and opened with File > Open Showcase Stack.
+- Alternatives: a committed `.hexstack` file opened with File > Open Stack File (a judge would first have to find and download the file); the stack as a TypeScript literal (the chat would have to edit code, and the text would no longer be the JSON file the chat kept and changed with its file tools).
 - The design does not set the stack's name: the chat picks it under Requirement 16.7, and the documents of task 1 use the label "Kiro power stack". The chooser shows the name read from the JSON file; a damaged file shows the fallback name and the loader's "This stack is damaged" alert, never a failed studio start.
 
 **D8. Headless Chrome check.** Chosen: a committed script run by hand (`npm run check:power-chrome`), so the same check runs for the three stacks now and for the new stack in Requirement 16.9.
